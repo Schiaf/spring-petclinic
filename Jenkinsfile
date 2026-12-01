@@ -39,7 +39,7 @@ environment {
             steps {
                 sh 'mvn spotbugs:spotbugs'
                 recordIssues(
-                    tools: spotBugs(pattern: '**/target/spotbugsXml.xml')
+                    tools: [spotBugs(pattern: '**/target/spotbugsXml.xml')]
                 )
             }
         }
