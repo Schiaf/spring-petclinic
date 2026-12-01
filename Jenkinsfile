@@ -23,18 +23,28 @@ environment {
             steps {
                 sh 'mvn checkstyle:checkstyle'
                 recordIssues(
-                    tools: [checkStyle(pattern: '**/target/checkstyle-result.xml')],
+                    tools: [checkStyle(pattern: '**/target/checkstyle-result.xml')]
                 )
             }
         }
-        stage('pm') {
+        stage('pmd') {
             steps {
                 sh 'mvn pmd:pmd'
                 recordIssues(
-                    tools: [checkStyle(pattern: '**/target/pmd.xml')],
+                    tools: [pmd(pattern: '**/target/pmd.xml')]
                 )
             }
         }
+        stage('spotbugs') {
+            steps {
+                sh 'mvn spotbugs:spotbugs'
+                recordIssues(
+                    tools: spotBugs(pattern: '**/target/spotbugsXml.xml')
+                )
+            }
+        }
+
+        spotbugs:spotbugs
     }
     post {
         success {
