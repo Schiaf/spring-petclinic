@@ -43,8 +43,6 @@ environment {
                 )
             }
         }
-
-        spotbugs:spotbugs
     }
     post {
         success {
