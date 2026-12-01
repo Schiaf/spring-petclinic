@@ -35,7 +35,6 @@ environment {
                 )
             }
         }
-        mvn pmd:pmd
     }
     post {
         success {
