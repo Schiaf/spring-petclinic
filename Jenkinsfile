@@ -31,7 +31,7 @@ environment {
             steps {
                 sh 'mvn pmd:pmd'
                 recordIssues(
-                    tools: [pmd(pattern: '**/target/pmd.xml')]
+                    tools: [pmdParser(pattern: '**/target/pmd.xml')]
                 )
             }
         }
