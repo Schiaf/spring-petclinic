@@ -30,8 +30,12 @@ environment {
         stage('pmd') {
             steps {
                 sh 'mvn pmd:pmd'
+                sh 'mvn pmd:cpd'
                 recordIssues(
                     tools: [pmdParser(pattern: '**/target/pmd.xml')]
+                )
+                recordIssues(
+                    tools: [pmdParser(pattern: '**/target/site/cpd.xml')]
                 )
             }
         }
