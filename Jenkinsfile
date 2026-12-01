@@ -19,6 +19,11 @@ environment {
                 sh 'mvn -B -DskipTests clean package'
             }
         }
+        stage('checkstyle') {
+            steps {
+                sh 'mvn checkstyle:checkstyle'
+            }
+        }
     }
     post {
         success {
