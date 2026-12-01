@@ -24,10 +24,18 @@ environment {
                 sh 'mvn checkstyle:checkstyle'
                 recordIssues(
                     tools: [checkStyle(pattern: '**/target/checkstyle-result.xml')],
-                    skipPublishingChecks: true
                 )
             }
         }
+        stage('pm') {
+            steps {
+                sh 'mvn pmd:pmd'
+                recordIssues(
+                    tools: [checkStyle(pattern: '**/target/pmd.xml')],
+                )
+            }
+        }
+        mvn pmd:pmd
     }
     post {
         success {
