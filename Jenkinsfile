@@ -22,6 +22,10 @@ environment {
         stage('checkstyle') {
             steps {
                 sh 'mvn checkstyle:checkstyle'
+                recordIssues(
+                    tools: [checkStyle(pattern: '**/target/checkstyle-result.xml')],
+                    skipPublishingChecks: true
+                )
             }
         }
     }
